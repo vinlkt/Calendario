@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Calendário Interativo · Eventos & Anotações</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="calendar-card">
+      <h1>Calendário</h1>
+      <div style="text-align: center">
+        <div class="sub">Eventos e aniversários</div>
+      </div>
+
+      <div class="header">
+        <button onclick="prevMonth()" aria-label="Mês anterior">←</button>
+        <div id="monthYear"></div>
+        <button onclick="nextMonth()" aria-label="Próximo mês">→</button>
+      </div>
+
+      <div
+        id="weekdaysHeader"
+        class="calendar"
+        style="margin-bottom: 5px; gap: 10px"
+      ></div>
+      <div id="calendar" class="calendar"></div>
+
+      <div class="legend-note">
+        <span>Evento especial</span>
+        <span
+          >🔆
+          <span class="badge-event" style="background: #ffaa33"></span>
+          hoje</span
+        >
+        <span>Anotações</span>
+      </div>
+      <footer>clique em qualquer dia → veja eventos, adicione notas</footer>
+    </div>
+
+    <div id="popupOverlay" class="popup-overlay">
+      <div class="popup-container">
+        <h3 id="popup-title">📌 Dia --</h3>
+        <p id="popup-text">🔔 Nenhum evento especial registrado.</p>
+        <textarea
+          id="noteInput"
+          rows="2"
+          placeholder="✏️ Escreva sua anotação para este dia... (salva automaticamente no navegador)"
+        ></textarea>
+        <div class="popup-buttons">
+          <button onclick="saveNoteAndClose()">💾 Salvar anotação</button>
+          <button onclick="closePopup()">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
